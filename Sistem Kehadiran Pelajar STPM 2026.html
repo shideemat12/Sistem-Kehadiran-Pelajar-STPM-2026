@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistem Kehadiran Pelajar STPM</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background-color: #f4f6f9;
+    }
+    h2 {
+        text-align: center;
+        color: #2c3e50;
+    }
+    form {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        max-width: 600px;
+        margin: 0 auto;
+    }
+    label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+    }
+    select, input, textarea, button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        box-sizing: border-box;
+    }
+    button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        cursor: pointer;
+        margin-top: 15px;
+    }
+    button:hover {
+        background-color: #0056b3;
+    }
+    table {
+        width: 90%;
+        margin: 30px auto;
+        border-collapse: collapse;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    th, td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: center;
+    }
+    th {
+        background-color: #007bff;
+        color: white;
+    }
+</style>
+</head>
+<body>
+
+<h2>Sistem Kehadiran Pelajar STPM 2025</h2>
+
+<form id="kehadiranForm">
+    <label for="kelas">Pilih Kelas:</label>
+    <select id="kelas" required>
+        <option value="">-- Pilih Kelas --</option>
+        <option value="6A1">6A1</option>
+        <option value="6A2">6A2</option>
+        <option value="6A3">6A3</option>
+        <option value="6B1">6B1</option>
+        <option value="6B2">6B2</option>
+        <option value="6B3">6B3</option>
+    </select>
+
+    <label for="nama">Pilih Nama Pelajar:</label>
+    <select id="nama" required>
+        <option value="">-- Pilih Nama --</option>
+    </select>
+
+    <label for="tarikh">Tarikh:</label>
+    <input type="date" id="tarikh" required>
+
+    <label for="kehadiran">Kehadiran:</label>
+    <select id="kehadiran" required>
+        <option value="">-- Pilih Status Kehadiran --</option>
+        <option value="Hadir">Hadir</option>
+        <option value="Tidak Hadir">Tidak Hadir</option>
+    </select>
+
+    <label for="sebab">Sebab (jika tidak hadir):</label>
+    <textarea id="sebab" placeholder="Contoh: Sakit, urusan keluarga..."></textarea>
+
+    <button type="submit">Simpan Rekod</button>
+</form>
+
+<table id="rekodTable">
+    <thead>
+        <tr>
+            <th>Nama Pelajar</th>
+            <th>Kelas</th>
+            <th>Tarikh</th>
+            <th>Kehadiran</th>
+            <th>Sebab</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+const pelajar = {
+    "6A1": [
+        "KHEYSARA A/P PRAK PIANG",
+        "MEGAT DAIYAN SYAHMI BIN RAFIFI",
+        "MOHAMMAD FARIS BIN BASIRIN",
+        "MUHAMMAD EZZAT BIN MOHAMMAD",
+        "MUHAMMAD KHAI ASYRAAF BIN KHAIROL",
+        "NOR NAJWA SHAHIRAH BINTI SALLEH",
+        "NUR AINA FATIHA BINTI AHMAD TAUFEK",
+        "NUR ALYA NAZIFA BINTI ABDUL RAHMAN",
+        "NUR EZZATI BINTI MOHAMMAD",
+        "NUR HUSNA BATRISYIA BINTI ABDUL MAULUD",
+        "NURUN NAZIRAH BINTI NASSAN",
+        "QISTINA BATRISYIA BINTI BASRI",
+        "RICHARD ATECK ANAK RICKY NGELAMBONG",
+        "SITI HAJAR HUMMAIRA BINTI MAKSALMINA"
+    ],
+    "6A2": [
+        "AHMAD IRFAN HAKIMI BIN BAHARUM",
+        "ALAA' NUR'AIN BINTI MOHD NOR",
+        "ARIF SYARIFUDEEN BIN AZIZ",
+        "AYU ANNISA BINTI LUTPI AMIR",
+        "HAFIY ZUHAIRI BIN MAZALAN",
+        "HAZLIHA BINTI ABDUL HALIM",
+        "MOHAMAD ASHARAH BIN MOHD YUSOF",
+        "MUHAMAD SOLEHIN BIN SAHARANI",
+        "MUHAMMAD AFFIF AMSYAR BIN ROSLI",
+        "NASRINA HANY BINTI MOHD ZAAID",
+        "NUR HANNA BINTI MOHD NORDIN",
+        "NUR NAJIHATUL HUSNA BINTI IBRAHIM",
+        "NUR NAJWA BINTI JAFRY",
+        "NURDANISH HARITH BIN NORHASNIZAM",
+        "NURFIZO IWANA DALILI BINTI ZOHARI"
+    ],
+    "6A3": [
+        "CHITHAYA A/P SOM SAK",
+        "DILVINIA HENSLYOVLICIA ANAK HENDRY",
+        "MUHAMMAD ASYEFF BIN MOHD JAMALI",
+        "MUHAMMAD FARIS A'LIMI BIN AHMAD BAKRI",
+        "MUHAMMAD KHAIRUL MUQRI BIN AHMAD ZAINAL",
+        "MUHAMMAD KHALISH SYAHMI BIN MD JALALUDIN",
+        "NOR SAFFARIAH BINTI ZAKARIA",
+        "NUR HAZINATUL SHAZRIENA BINTI AZZEMAN",
+        "NUR SIMAA' NASUHA BINTI MOHMD SHARAFI",
+        "SAIYIDATINA AISYAH BINTI MOHAMAD HAMDI",
+        "SHARIFAH NADIAH BINTI SYED SAIFUL"
+    ],
+    "6B1": [
+        "ABDUL MU'MIN BIN ABDUL RAHMAN",
+        "AEYSHASOFEA BALQHIS BINTI ZAHRUL NIZAM",
+        "MOHAMAD AIDID HAKIMI BIN MOHD JAMEL",
+        "MUHAMMAD AQYAR BIN HAMZAH",
+        "MUHAMMAD BAIHAQI BIN MOHD NASIR",
+        "NORHIDAYAH BINTI YAHAYA",
+        "NUR ALIAUMAIRA BINTI ZAKARIA",
+        "NUR ANIS ZULAIKHA BINTI MOHAMAD SHAMSOALL",
+        "NURUL AIDA SYAFIQAH BINTI SARIZLAN",
+        "NURUL IZZAH FATHIAH BINTI MOHD NAZRI",
+        "SAIYIDAH HUMAIRAH BINTI OMAR",
+        "SHALINI A/P C.NAGARAJAN",
+        "ZANIA A/P ZAIDI"
+    ],
+    "6B2": [
+        "ADAM ZAFRAN ZAKARIA BIN ABDUL AZIZ",
+        "MUHAMMAD SYAMIL BIN AZHAR",
+        "MUHAMMAD ZULKIFLI BIN MOHD RUSLI",
+        "NUR AINA HUSNINA BINTI MOHAMAD FAUZI",
+        "NUR ARIENA FARISHA BINTI MOHD YUSOFF",
+        "NUR ASIRAH BINTI MOHD RUSLAN",
+        "NUR BALQIS BINTI MAHAMAD ROSLI",
+        "NUR INSYIRAH BALQIS BINTI MOHAMAD AFFINDI",
+        "NUR MIZA LIYANA BINTI ABD MUTALIB",
+        "NUR SRIZU JANNATUL MAWAR AKILA BINTI AHMAD ASRI",
+        "NURINSYIRAH HANNANI BINTI MOHD SAID",
+        "SITI NAJIHA BINTI ABDUL HALIM",
+        "SITI WAHYUNI BINTI AHMAD DAMANHURI"
+    ],
+    "6B3": [
+        "ARYAN IMMANOEL BIN ROBBY",
+        "IMANINA AUNI BINTI CHE AZEMAN",
+        "MUHAMMAD ADAM BIN AZIRAN",
+        "MUHAMMAD ADIB QUSYAIRY BIN RIZUAN",
+        "MUHAMMAD AFIQ QUZAIRY BIN RIZUAN",
+        "MUHAMMAD AQIF SYAHMI BIN YOSRI",
+        "NOR ASNIDA BINTI NOR HAMIZAN",
+        "NUR AFIQAH IRDINA BINTI AFENDI",
+        "NUR FAKHIRAH SHAKILA BINTI MOHAMAD AMRAN",
+        "NURUL MAWADDAH BINTI RAHMAT",
+        "SITI MARYAM BINTI AZIZI",
+        "SITI NOR HIDAYAH BINTI MD ZAIN",
+        "SITI NORSHAHIRAH BINTI SHAMSUL ANUAR"
+    ]
+};
+
+const kelasSelect = document.getElementById("kelas");
+const namaSelect = document.getElementById("nama");
+const tableBody = document.querySelector("#rekodTable tbody");
+
+kelasSelect.addEventListener("change", function() {
+    const kelas = this.value;
+    namaSelect.innerHTML = '<option value="">-- Pilih Nama --</option>';
+    if (pelajar[kelas]) {
+        pelajar[kelas].forEach(nama => {
+            const option = document.createElement("option");
+            option.value = nama;
+            option.textContent = nama;
+            namaSelect.appendChild(option);
+        });
+    }
+});
+
+document.getElementById("kehadiranForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const kelas = kelasSelect.value;
+    const nama = namaSelect.value;
+    const tarikh = document.getElementById("tarikh").value;
+    const kehadiran = document.getElementById("kehadiran").value;
+    const sebab = document.getElementById("sebab").value.trim();
+
+    if (kehadiran === "Tidak Hadir" && sebab === "") {
+        alert("Sila isi sebab ketidakhadiran.");
+        return;
+    }
+
+    const row = document.createElement("tr");
+    row.innerHTML = `
+        <td>${nama}</td>
+        <td>${kelas}</td>
+        <td>${tarikh}</td>
+        <td>${kehadiran}</td>
+        <td>${sebab || "-"}</td>
+    `;
+    tableBody.appendChild(row);
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
